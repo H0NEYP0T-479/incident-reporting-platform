@@ -49,3 +49,108 @@ This platform allows users to report incidents which are then:
 ---
 
 ## 🔁 How It Works
+
+```
+User fills form
+      ↓
+API Gateway receives POST request
+      ↓
+Lambda classifies incident priority
+      ↓
+SNS sends real-time email alert
+      ↓
+Response team gets notified instantly
+```
+
+---
+
+## 📂 Project Structure
+
+```
+incident-reporting-platform/
+├── index.html        # Frontend form
+└── README.md         # Project documentation
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Python 3.12 (AWS Lambda)
+- **Cloud:** Amazon Web Services (AWS)
+- **API:** REST via API Gateway
+- **Notifications:** Amazon SNS (Email)
+
+---
+
+## 🖼️ Platform Preview
+
+> Incident reporting form with real-time priority classification and instant email alerts to response teams.
+
+---
+
+## 🌐 Architecture Diagram
+
+```
+┌─────────────┐     ┌─────────────────┐     ┌──────────────┐
+│  HTML Form  │────▶│  API Gateway    │────▶│   Lambda     │
+│  (Frontend) │     │  POST /submit   │     │  (Python)    │
+└─────────────┘     └─────────────────┘     └──────┬───────┘
+                                                   │
+                              ┌────────────────────┤
+                              │                    │
+                    ┌─────────▼──────┐   ┌─────────▼──────┐
+                    │  Amazon SNS    │   │  Amazon RDS     │
+                    │  Email Alert   │   │  PostgreSQL DB  │
+                    └────────────────┘   └────────────────┘
+```
+
+---
+
+## 📊 Priority Classification Logic
+
+| Severity | Keywords Detected | Priority |
+|----------|------------------|----------|
+| Critical | fire, explosion, flood, attack, breach | 🔴 Critical |
+| High | High severity selected | 🟠 High |
+| Medium | Medium severity selected | 🟡 Medium |
+| Low | Default | 🟢 Low |
+
+---
+
+## 🔧 Setup & Deployment
+
+### AWS Services Required
+1. **Lambda** — Deploy `lambda_function.py`
+2. **API Gateway** — Create HTTP API with POST route
+3. **SNS** — Create `incident-alerts` and `incident-critical` topics
+4. **RDS** — PostgreSQL instance
+5. **S3** — Evidence storage bucket
+6. **IAM** — Role with SNS, RDS, S3 permissions
+
+### Frontend Setup
+```bash
+git clone https://github.com/H0NEYP0T-479/incident-reporting-platform.git
+cd incident-reporting-platform
+# Open index.html in browser
+```
+
+---
+
+## 👨‍💻 Developer
+
+**Shoaib Rafiq**
+- 🎓 BSCS Student @ Lahore Garrison University (FA-23-BSCS-479)
+- 💻 GitHub: [@H0NEYP0T-479](https://github.com/H0NEYP0T-479)
+- 📧 shoaibmayo0479@gmail.com
+
+---
+
+<div align="center">
+
+⭐ **Star this repo if you found it useful!**
+
+Made with ❤️ using AWS Cloud Services
+
+</div>
